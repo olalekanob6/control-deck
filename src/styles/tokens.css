@@ -1,0 +1,93 @@
+/*
+ * Control Deck — foundational design tokens
+ * Dark, information-dense desktop utility surfaces; intentionally original.
+ *
+ * Contrast guidance (WCAG 2.1): use --text-primary on --surface-* backgrounds
+ * for body copy (target >= 4.5:1); use --text-muted only for secondary copy
+ * after checking the rendered pair. Accent text should use --accent-strong on
+ * dark surfaces; reserve --accent for indicators, borders, and larger elements.
+ * Never communicate status by color alone: pair status colors with labels/icons.
+ * Focus rings are deliberately visible and should not be removed.
+ */
+:root {
+  color-scheme: dark;
+
+  /* Cool neutral foundation */
+  --canvas: #101419;
+  --surface-0: #151b21;
+  --surface-1: #1b232b;
+  --surface-2: #222d36;
+  --surface-raised: #28343e;
+  --surface-overlay: #303d48;
+  --border-subtle: #29343d;
+  --border-default: #394752;
+  --border-strong: #53616c;
+
+  /* Text hierarchy */
+  --text-primary: #edf3f5;
+  --text-secondary: #bdc9cf;
+  --text-muted: #91a0a8;
+  --text-disabled: #687780;
+  --text-inverse: #10191d;
+
+  /* Restrained teal/cyan interaction palette */
+  --accent: #43c6c2;
+  --accent-hover: #62d5d0;
+  --accent-strong: #7ce1dc;
+  --accent-subtle: #173b3d;
+  --accent-border: #286c6b;
+  --focus-ring: #72dfdb;
+  --selection: #245d60;
+
+  /* Status colors: always accompany with a non-color cue */
+  --status-success: #74d6a2;
+  --status-warning: #e8bd71;
+  --status-danger: #f08f91;
+  --status-info: #82bde8;
+
+  /* Typography: native stacks only; no external font dependency */
+  --font-sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.875rem;
+  --text-lg: 1rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --line-tight: 1.25;
+  --line-normal: 1.5;
+  --tracking-tight: -0.02em;
+
+  /* Compact, consistent spacing for a desktop configuration console */
+  --space-0: 0;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+
+  /* Shape */
+  --radius-xs: 0.1875rem;
+  --radius-sm: 0.3125rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-pill: 999px;
+
+  /* Layering and restrained depth */
+  --shadow-low: 0 1px 2px rgb(0 0 0 / 22%);
+  --shadow-panel: 0 5px 18px rgb(0 0 0 / 24%);
+  --shadow-popover: 0 12px 32px rgb(0 0 0 / 38%);
+  --shadow-focus: 0 0 0 2px var(--canvas), 0 0 0 4px var(--focus-ring);
+
+  /* Motion */
+  --duration-fast: 120ms;
+  --duration-normal: 180ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+}

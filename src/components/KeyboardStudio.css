@@ -1,0 +1,73 @@
+.keyboard-studio {
+  --ks-bg: #101415;
+  --ks-panel: #151b1c;
+  --ks-border: #2a3435;
+  --ks-muted: #829091;
+  --ks-text: #e6eeec;
+  --ks-teal: #5ec8b4;
+  color: var(--ks-text);
+  background: var(--ks-bg);
+  border: 1px solid #202829;
+  border-radius: 16px;
+  padding: clamp(20px, 3vw, 34px);
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.keyboard-studio * { box-sizing: border-box; }
+.ks-header, .ks-panel-heading, .ks-footer, .ks-editor-actions { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.ks-header { margin-bottom: 26px; }
+.ks-header h1 { font-size: clamp(24px, 3vw, 34px); letter-spacing: -0.04em; margin: 7px 0 5px; }
+.ks-header p { color: var(--ks-muted); margin: 0; font-size: 14px; }
+.ks-eyebrow { font-size: 10px; line-height: 1.4; letter-spacing: .13em; font-weight: 700; color: #8c9a9a; }
+.ks-eyebrow span { color: var(--ks-teal); }
+.ks-demo-badge { color: #c8fff2; background: #183b34; border: 1px solid #4d9d88; border-radius: 6px; font-size: 10px; font-weight: 800; letter-spacing: .1em; padding: 8px 10px; white-space: nowrap; box-shadow: 0 0 0 2px #17302b; }
+.ks-demo-badge span { font-size: 8px; margin-right: 5px; color: var(--ks-teal); }
+.ks-workspace { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 18px; align-items: stretch; }
+.ks-board-panel, .ks-editor { border: 1px solid var(--ks-border); border-radius: 11px; background: var(--ks-panel); }
+.ks-board-panel { padding: 20px; min-width: 0; }
+.ks-editor { padding: 20px; }
+.ks-panel-heading { margin-bottom: 23px; }
+.ks-panel-heading h2 { font-size: 14px; margin: 5px 0 0; font-weight: 600; }
+.ks-readonly { border: 1px solid #4d766d; padding: 5px 7px; border-radius: 4px; color: #b5e3d8; background: #1a2927; font-size: 9px; letter-spacing: .1em; }
+.ks-keyboard { display: flex; flex-direction: column; gap: 7px; width: 100%; overflow-x: auto; padding: 2px 1px 7px; }
+.ks-key-row { display: flex; gap: 5px; min-width: 570px; }
+.ks-key { position: relative; flex: var(--key-width, 1) 1 0; min-width: 0; height: clamp(38px, 4vw, 47px); border: 1px solid #313c3d; border-radius: 6px; color: #bac5c3; background: linear-gradient(180deg, #252e2f, #1b2223); font: inherit; font-size: 11px; font-weight: 500; line-height: 1; cursor: pointer; box-shadow: 0 2px 0 #111617; transition: border-color .15s, background .15s, transform .15s; }
+.ks-key:hover { border-color: #66817d; background: #273332; }
+.ks-key:active { transform: translateY(1px); box-shadow: 0 1px 0 #111617; }
+.ks-key.is-selected { color: #e4fff8; border-color: var(--ks-teal); background: #21423c; box-shadow: 0 0 0 1px #4ba997 inset, 0 2px 0 #111617; }
+.ks-key.is-mapped:not(.is-selected) { border-color: #496963; }
+.ks-key i { position: absolute; width: 4px; height: 4px; top: 5px; right: 6px; border-radius: 50%; background: var(--ks-teal); }
+.ks-key:focus-visible, .keyboard-studio select:focus-visible, .keyboard-studio input:focus-visible, .keyboard-studio button:focus-visible { outline: 2px solid #8ce2d2; outline-offset: 2px; z-index: 1; }
+.ks-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; color: var(--ks-muted); font-size: 10px; margin-top: 15px; }
+.ks-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.ks-legend i { display: inline-block; width: 7px; height: 7px; border-radius: 2px; background: #344140; }
+.ks-legend .ks-legend-selected { background: var(--ks-teal); }.ks-legend .ks-legend-mapped { border: 1px solid #668e86; background: transparent; }
+.ks-edit-icon { color: var(--ks-teal); font-weight: 600; }
+.ks-field-label { display: block; color: #aab7b5; font-size: 11px; font-weight: 600; margin: 17px 0 7px; }
+.ks-select, .ks-input { appearance: none; width: 100%; color: var(--ks-text); background: #101516; border: 1px solid #303b3c; border-radius: 6px; padding: 10px 11px; min-height: 39px; font: inherit; font-size: 12px; }
+.ks-select { background-image: linear-gradient(45deg, transparent 50%, #8a9b99 50%), linear-gradient(135deg, #8a9b99 50%, transparent 50%); background-position: calc(100% - 14px) 16px, calc(100% - 10px) 16px; background-size: 4px 4px, 4px 4px; background-repeat: no-repeat; padding-right: 28px; }
+.ks-select option { background: #151b1c; }
+.ks-selected-card { border: 1px solid #2b4541; background: #182522; border-radius: 7px; padding: 11px 12px; margin-top: 16px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 10px; }
+.ks-selected-card .ks-eyebrow { grid-column: 1 / -1; }
+.ks-selected-card strong { font-size: 18px; }
+.ks-selected-card small { color: var(--ks-muted); font-size: 10px; text-align: right; }
+.ks-editor-actions { margin-top: 22px; gap: 8px; }
+.ks-editor-actions button { min-height: 36px; border-radius: 6px; cursor: pointer; font-size: 10px; font-weight: 600; padding: 0 10px; }
+.ks-clear-button { background: transparent; border: 1px solid var(--ks-border); color: #aab7b5; }
+.ks-clear-button:hover { border-color: #647271; color: var(--ks-text); }
+.ks-save-button { background: #367f72; border: 1px solid #429786; color: #f0fffb; }
+.ks-save-button:hover { background: #408e80; }
+.ks-save-button span { margin-left: 5px; }
+.ks-notice { min-height: 28px; padding-top: 11px; color: var(--ks-muted); font-size: 10px; }
+.ks-footer { border-top: 1px solid #293233; color: var(--ks-muted); margin-top: 18px; padding-top: 13px; font-size: 10px; flex-wrap: wrap; }
+.ks-footer b { display: inline-block; color: #c8fff2; background: #183b34; border: 1px solid #4d9d88; border-radius: 4px; padding: 3px 6px; margin-right: 4px; font-size: 9px; letter-spacing: .08em; }
+@media (prefers-reduced-motion: no-preference) {
+  .ks-demo-badge span { animation: ks-demo-pulse 2.4s ease-in-out infinite; }
+  @keyframes ks-demo-pulse { 50% { opacity: .5; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ks-key, .ks-demo-badge span { transition: none; animation: none; }
+}
+@media (max-width: 760px) { .ks-workspace { grid-template-columns: 1fr; }.ks-editor { min-width: 0; }.ks-board-panel { padding: 15px; } }
+@media (max-width: 480px) { .keyboard-studio { padding: 18px 14px; }.ks-header { align-items: flex-start; flex-direction: column; gap: 12px; }.ks-demo-badge { font-size: 9px; }.ks-footer { align-items: flex-start; flex-direction: column; gap: 6px; } }

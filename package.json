@@ -1,0 +1,55 @@
+{
+  "name": "control-deck",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A mock-first desktop peripheral configuration studio.",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run build:web",
+    "typecheck": "tsc -b --pretty false",
+    "test": "vitest run && npm run test:desktop",
+    "test:watch": "vitest",
+    "dev:web": "vite",
+    "build:web": "tsc -b && vite build --base=./",
+    "dev:desktop": "npm run build:web && electron .",
+    "start:desktop": "npm run build:web && electron .",
+    "package:desktop": "npm run build:web && electron-builder --dir",
+    "dist:desktop": "npm run build:web && electron-builder",
+    "test:desktop": "node --test electron/security-check.cjs"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "6.9.1",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/user-event": "14.6.10",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "electron": "45.3.2",
+    "electron-builder": "26.18.0",
+    "jsdom": "31.0.1",
+    "typescript": "7.0.2",
+    "vite": "8.3.8",
+    "vitest": "5.1.0"
+  },
+  "main": "electron/main.cjs",
+  "author": "Control Deck contributors",
+  "build": {
+    "appId": "com.controldeck.app",
+    "productName": "Control Deck",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**",
+      "electron/main.cjs",
+      "electron/security.cjs",
+      "package.json"
+    ],
+    "asar": true
+  }
+}
