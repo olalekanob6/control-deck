@@ -2,6 +2,8 @@
 
 Control Deck is a mock-first peripheral configuration studio with an original dark UI. It provides workflows for a device hub, workspace profiles, key mapping, and macros.
 
+**Explore the [visual guide](docs/capturas/README.md)** for annotated Spanish screenshots of the device hub, Keychron keyboard, Logitech mouse, profiles, and macros. The gallery below previews every screen.
+
 The requested demo profiles are **Keychron C3 Pro 8K** (Spanish ISO TKL) and **Logitech G502 HERO** (11 buttons and a DPI selector). Save keyboard mappings, mouse assignments, DPI and preview colors to the active local profile. Library creates new profiles from presets. Settings controls motion and the generic example. See the [compatibility matrix](docs/compatibility-matrix.md) for sources and hardware limitations.
 
 ## Prerequisites
