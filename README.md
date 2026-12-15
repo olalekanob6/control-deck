@@ -74,3 +74,17 @@ The packaged test opens and closes `release/linux-unpacked/control-deck`. Both c
 In the Linux desktop app, go to **Devices → Buscar** to check USB identity, interfaces and permissions for the two target models. On the verified wired G502 HERO variant, **Read mouse DPI** sends two read requests to display the current sensitivity. The reading disappears when you leave Devices or search again. It never replaces your preview. For the verified C3 Pro 8K ISO, **Verify firmware & read keymap** checks the firmware build and displays the four layers for each physical key. See [Keychron access and limits](docs/keychron-linux.md). The web build has no hardware access. See the [Linux test record and limits](docs/linux-name-lookup.md).
 
 See `docs/product-brief.md`, `docs/architecture.md`, `docs/integrations.md`, and `docs/qa-checklist.md` for product scope, implementation boundaries, and future integration criteria.
+
+## Guía visual en español
+
+Explora las capturas explicativas. Haz clic en una miniatura para verla a tamaño completo. La [guía paso a paso](docs/capturas/README.md) explica cada pantalla.
+
+| Dispositivos | Biblioteca | Perfiles |
+|:---:|:---:|:---:|
+| ![Perfiles de dispositivos de ejemplo](docs/capturas/01-dispositivos.png) | ![Plantillas de perfiles](docs/capturas/02-biblioteca.png) | ![Gestión de perfiles](docs/capturas/03-perfiles.png) |
+| Teclado Keychron | Ratón G502 | Botones del pulgar |
+| ![Asignación de teclas del Keychron](docs/capturas/04-teclado.png) | ![DPI y luz del G502](docs/capturas/05-raton.png) | ![Botones laterales del G502](docs/capturas/06-botones.png) |
+| Macro nueva | Macro guardada | Preferencias |
+| ![Editor de macros](docs/capturas/07-macro.png) | ![Macro y revisión](docs/capturas/08-macro-guardada.png) | ![Preferencias del espacio de trabajo](docs/capturas/09-preferencias.png) |
+
+Las imágenes muestran perfiles y previsualizaciones locales. No demuestran cambios físicos en periféricos.
