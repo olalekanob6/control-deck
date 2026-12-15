@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { mockDeviceAdapter } from '../adapters/mockDeviceAdapter';
 
 describe('Logitech compatibility status', () => {
-  it('marks the Logitech G502 X profile as demo data, not a detected device', () => {
-    const device = mockDeviceAdapter.getCapabilities('logitech-g502-x');
+  it('marks the Logitech G502 HERO profile as demo data, not a detected device', () => {
+    const device = mockDeviceAdapter.getCapabilities('logitech-g502-hero');
 
     expect(device).toEqual({ kind: 'not-found' });
   });

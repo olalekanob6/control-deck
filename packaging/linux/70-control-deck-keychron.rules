@@ -1,0 +1,3 @@
+# Keychron C3 Pro 8K ISO 1.1.1. Device and interface are different USB ancestors.
+SUBSYSTEM=="hidraw", KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="0531", ATTRS{bcdDevice}=="0111", ENV{.CONTROL_DECK_C3}="1"
+ENV{.CONTROL_DECK_C3}=="1", ATTRS{bInterfaceNumber}=="01", ATTRS{bInterfaceClass}=="03", ATTRS{bInterfaceSubClass}=="00", ATTRS{bInterfaceProtocol}=="00", TAG+="uaccess"

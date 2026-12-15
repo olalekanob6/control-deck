@@ -2,6 +2,8 @@
 
 Control Deck is a mock-first peripheral configuration studio with an original dark UI. It provides workflows for a device hub, workspace profiles, key mapping, and macros.
 
+The requested demo profiles are **Keychron C3 Pro 8K** (Spanish ISO TKL) and **Logitech G502 HERO** (11 buttons and a DPI selector). Save keyboard mappings, mouse assignments, DPI and preview colors to the active local profile. Library creates new profiles from presets. Settings controls motion and the generic example. See the [compatibility matrix](docs/compatibility-matrix.md) for sources and hardware limitations.
+
 ## Prerequisites
 
 - Node.js 22 or newer and npm.
@@ -36,20 +38,39 @@ npm run package:desktop  # unpacked directory (electron-builder --dir)
 npm run dist:desktop     # distributable package (electron-builder)
 ```
 
-Electron Builder output and signing requirements depend on the target operating system and configuration; verify the generated artifacts on the intended platform. These commands package the current shell and do not add hardware support.
+Electron Builder output and signing requirements depend on the target operating system and configuration; verify the generated artifacts on the intended platform. Linux integration dependencies are supplied by the host. The simulated desktop tests also require Python 3.
 
 ## Checks
 
 ```sh
-npm run test       # Vitest suite and Electron security checks
+npm run test       # Vitest and simulated desktop checks
 npm run typecheck  # TypeScript project checks
 npm run build      # production web build
 ```
 
 The web build can also be invoked directly with `npm run build:web`. To run the Vitest suite in watch mode, use `npm run test:watch`. CI runs the checks with Node.js 22 and 24.
 
+### Local runtime checks
+
+After `npm ci`, run the following from the repository root. These checks use temporary profiles and run separately from CI.
+
+```sh
+npx playwright-core install chromium  # once per browser revision
+npm run test:browser                 # build, loopback preview, headless Chromium
+npm run package:desktop              # rebuild before testing the Linux package
+npm run test:packaged                # Linux x64 with a graphical session
+```
+
+The packaged test opens and closes `release/linux-unpacked/control-deck`. Both checks require a working Chromium sandbox. See the [QA record](docs/qa-checklist.md) for coverage and outstanding checks.
+
 ## Current scope and limitations
 
-The web UI and Electron shell are mock-first: device entries and capabilities are illustrative, while workspace profiles and macros use local demo state. **There is no hardware access**—no physical device discovery, vendor integration, USB/Bluetooth communication, firmware update, or hardware write/apply path. The Electron shell explicitly denies device and permission requests and exposes no hardware bridge; packaging or launching it does not enable peripheral access.
+**Save** stores a profile locally. In the Linux desktop build **Review** opens a separate confirmation for one physical change or one Wayland macro. See [Linux setup, limits and recovery](docs/linux-apply.md) before use. The new write and macro paths have been tested with simulations only. Bluetooth and firmware updates are excluded.
+
+- G502 HERO uses system libratbag 0.18 and PyGObject for active DPI, secondary buttons and RGB. Verification is service-reported.
+- Keychron C3 Pro 8K ISO uses VIA for a persistent single-key remap or temporary RGB changes. Select the physical layer explicitly.
+- Macros use wtype with explicit steps such as `text Hola`, `wait 250` and `key ctrl+a`. A confirmed run starts after three seconds in the focused window.
+
+In the Linux desktop app, go to **Devices → Buscar** to check USB identity, interfaces and permissions for the two target models. On the verified wired G502 HERO variant, **Read mouse DPI** sends two read requests to display the current sensitivity. The reading disappears when you leave Devices or search again. It never replaces your preview. For the verified C3 Pro 8K ISO, **Verify firmware & read keymap** checks the firmware build and displays the four layers for each physical key. See [Keychron access and limits](docs/keychron-linux.md). The web build has no hardware access. See the [Linux test record and limits](docs/linux-name-lookup.md).
 
 See `docs/product-brief.md`, `docs/architecture.md`, `docs/integrations.md`, and `docs/qa-checklist.md` for product scope, implementation boundaries, and future integration criteria.

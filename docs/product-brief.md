@@ -3,7 +3,7 @@
 **Status:** Product foundation / MVP brief
 **Product:** Control Deck
 **Platform:** Desktop app (React, TypeScript, Vite foundation)
-**Current implementation status:** UI/product foundation only; native peripheral communication and device support are not implemented.
+**Current implementation** — Local studios and a [Linux integration](linux-apply.md) with experimental device changes.
 
 ## Product summary
 
@@ -84,7 +84,7 @@ These are qualitative acceptance criteria for the foundation. Numeric adoption, 
 
 ## Implementation and support status
 
-The desktop foundation is intended for **React + TypeScript + Vite** with an original dark UI direction. **Native device support is not implemented yet.** In particular, this brief does not assert that Control Deck currently discovers peripherals, reads device capabilities, changes hardware settings, or applies profiles to hardware. Until those integrations exist and are verified, any prototype or UI state must be labeled as illustrative or unavailable, and capability claims must remain conservative.
+The desktop foundation uses React, TypeScript, Vite and Electron. The [compatibility matrix](compatibility-matrix.md) separates verified Linux observations from illustrative profiles. Saving stays local. Applying a single setting is a separate action.
 
 ## Open decisions before a hardware-backed MVP
 

@@ -1,0 +1,134 @@
+.mouse-studio {
+  max-width: 1260px;
+  margin: auto;
+  container-type: inline-size;
+  --ms-accent: #8ae5d3;
+  --ms-rule: 1px solid var(--border-subtle);
+}
+.mouse-studio :is(h1,h2,p) { margin: 0; }
+.mouse-studio h1 { font-size: clamp(24px, 3.4cqi, 35px); letter-spacing: -.045em; font-weight: 630; }
+.mouse-studio h2 { font-size: 16px; letter-spacing: -.02em; font-weight: 620; }
+.mouse-studio p { color: var(--text-muted); font-size: 13px; line-height: 1.55; }
+.mouse-studio button, .mouse-studio select { cursor: pointer; }
+.mouse-studio button {
+  background: transparent; border: 0; padding: 0; color: var(--text-secondary);
+  font-size: 13px; font-weight: 550; transition: background .15s, color .15s, border-color .15s;
+}
+.mouse-studio button:hover:enabled { color: var(--text-primary); }
+.mouse-studio button:disabled { cursor: default; opacity: .48; }
+.ms-head, .ms-line, .ms-footer, .ms-actions, .ms-colors {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+}
+.ms-head { align-items: flex-end; margin-bottom: 22px; }
+.mouse-studio .ms-back { display: flex; align-items: center; gap: 9px; color: var(--ms-accent); min-height: 32px; margin-bottom: 5px; }
+.ms-back span { font-size: 18px; }
+.ms-local { margin-bottom: 4px; font: 600 11px var(--font-mono); letter-spacing: .08em; color: var(--ms-accent); text-transform: uppercase; }
+.ms-layout {
+  display: grid; grid-template-columns: minmax(0, 1fr) clamp(292px, 34%, 380px);
+  border: var(--ms-rule); border-radius: 14px; background: var(--surface-0); overflow: hidden;
+}
+.ms-stage {
+  container: stage / inline-size;
+  padding: clamp(14px, 2cqi, 26px);
+  background: radial-gradient(ellipse at 50% 56%, #21313f 0, transparent 64%), #111920;
+  display: flex; flex-direction: column; min-width: 0;
+}
+.ms-view { display: flex; padding: 3px; border: var(--ms-rule); border-radius: 9px; background: var(--canvas); }
+.ms-view button { padding: 0 12px; min-height: 32px; border-radius: 6px; font-size: 12px; }
+.ms-view button[aria-pressed=true] { color: var(--ms-accent); background: #1b3839; }
+.ms-stage p { margin: 6px 0 16px; }
+.ms-map { position: relative; margin: auto; width: min(100%, clamp(520px, 68vh, 656px)); aspect-ratio: 600/420; }
+.ms-map svg { pointer-events: none; position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.ms-map .ms-body { color: var(--mouse-light); filter: drop-shadow(0 13px 10px #05090d99); }
+.ms-target { cursor: pointer; pointer-events: visiblePainted; }
+.ms-part { fill: transparent; stroke: transparent; stroke-linejoin: round; }
+.ms-pin { fill: #d3e2ec; stroke: #12202c; stroke-width: 2; }
+.ms-leader { stroke: #748897; stroke-width: 1.2; fill: none; pointer-events: none; }
+.ms-target:is([data-selected=true], [data-hover=true]) .ms-part { stroke: var(--ms-accent); fill: #56ddbb40; stroke-width: 2; }
+.ms-leader:is([data-selected=true], [data-hover=true]) { stroke: var(--ms-accent); stroke-width: 2; }
+.ms-target:is([data-selected=true], [data-hover=true]) .ms-pin { fill: var(--ms-accent); r: 7px; }
+.ms-map .ms-callout {
+  position: absolute; transform: translate(-50%,-50%); display: flex; align-items: center;
+  text-align: left; gap: 7px; padding: 6px 8px; width: 24%; min-height: 42px;
+  border: 1px solid #354450; background: #19242d; border-radius: 8px;
+  font-size: clamp(12px, 2.2cqi, 14px);
+}
+
+.ms-callout span { font: 600 12px var(--font-mono); color: #a7bbc6; min-width: 20px; text-align: center; }
+.ms-callout b { font-weight: 500; line-height: 1.15; }
+.ms-callout i { position: absolute; right: -3px; top: -3px; width: 8px; height: 8px; border-radius: 50%; background: var(--status-warning); }
+.ms-map .ms-callout[data-hover=true] { border-color: #6ea79f; background: #21323b; }
+.ms-map .ms-callout[aria-pressed=true], .ms-choices button[aria-pressed=true] {
+  border-color: #69c5b5; background: #193b3a; color: var(--ms-accent);
+}
+.ms-callout[aria-pressed=true] span { color: var(--ms-accent); }
+.ms-editor { padding: 0 clamp(16px, 2.2cqi, 26px); border-left: var(--ms-rule); min-width: 0; }
+.ms-section { padding: 20px 0; }
+.ms-section + .ms-section { border-top: var(--ms-rule); }
+.ms-line { font-size: 13px; color: var(--text-secondary); }
+.ms-line h2 { color: var(--text-primary); }
+.ms-editor .ms-restore { color: var(--ms-accent); min-height: 32px; }
+.ms-shortcuts { display: block; color: var(--text-secondary); font-size: 12px; margin-bottom: 7px; }
+.ms-action { display: grid; margin-block: 12px 10px; gap: 7px; font-size: 13px; color: var(--text-secondary); }
+.ms-action select, .ms-stepper, .ms-choices button, .ms-actions button:not(.primary) {
+  border: 1px solid var(--border-default); border-radius: 7px; background: var(--surface-1);
+}
+.ms-action select { width: 100%; padding: 0 10px; height: 44px; font-size: 14px; color: var(--text-primary); }
+.ms-choices { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0,1fr); gap: 6px; }
+.ms-choices button { transition: none; min-height: 38px; font-size: 12px; font-variant-numeric: tabular-nums; }
+.ms-choices button:hover, .ms-actions button:not(.primary):hover:enabled, .ms-stepper button:hover:enabled { background: var(--surface-raised); }
+.ms-stepper { display: flex; align-items: center; background: var(--canvas); }
+.ms-stepper button { width: 34px; min-height: 40px; font-size: 18px; border-radius: 6px; }
+.ms-stepper input { border: 0; background: none; width: 55px; padding: 0; min-height: 32px; text-align: center; font: 600 15px var(--font-mono); appearance: textfield; }
+.ms-stepper input::-webkit-inner-spin-button, .ms-stepper input::-webkit-outer-spin-button { appearance: none; }
+.ms-stepper span { color: var(--text-muted); font: 11px var(--font-mono); padding-right: 5px; }
+.ms-sensitivity { margin-bottom: 12px; }
+.ms-section [role=alert] { color: var(--status-warning); margin-bottom: 10px; }
+.ms-colors { margin-top: 12px; gap: 0; }
+.ms-colors button { width: 40px; height: 40px; border-radius: 50%; border: 2px solid transparent; display: grid; place-items: center; }
+.ms-colors button:hover { border-color: var(--border-strong); }
+.ms-colors button[aria-pressed=true] { border-color: var(--text-primary); }
+.ms-colors span { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; color: white; font-size: 18px; }
+.ms-footer { gap: 16px; margin-top: 20px; }
+.ms-footer [role=status] { font-weight: 550; color: var(--ms-accent); }
+.ms-footer .ms-pending[role=status] { color: var(--status-warning); }
+.ms-actions button { min-height: 42px; padding-inline: 14px; }
+.ms-actions button:first-child:not(.primary) { background: transparent; border-color: transparent; }
+.cd-shell .ms-actions button.primary { color: #0b211d; }
+@container stage (max-width: 535px) {
+  .ms-map .ms-callout { width: 26%; padding-inline: 4px; gap: 3px; }
+  .ms-callout span { min-width: 17px; }
+}
+@container stage (max-width: 414px) {
+  .ms-map { width: min(100%, 350px); min-height: 274px; aspect-ratio: 1; }
+  .ms-map[data-view=top] svg { left: 50%; transform: translateX(-50%); width: 142.857%; }
+  .ms-map[data-view=side] { min-height: 0; aspect-ratio: 600 / 420; margin-block: auto; }
+  .ms-map[data-view=top] .ms-callout { width: 40px; justify-content: center; min-height: 40px; }
+  .ms-map[data-view=side] .ms-callout { width: 30%; }
+  .ms-map[data-view=top] .ms-callout b { display: none; }
+}
+@container stage (max-width: 273px) {
+  .ms-map[data-view=top] .ms-leader { display: none; }
+  .ms-map[data-view=side] { margin-block: 12px; }
+  .ms-map[data-view] .ms-callout { width: 34px; justify-content: center; }
+  .ms-callout b { display: none; }
+}
+@container (max-width: 654px) {
+  .ms-layout { grid-template-columns: minmax(0, 1fr); }
+  .ms-editor { border: none; border-top: var(--ms-rule); }
+  .ms-section { padding: 16px 0; }
+  .ms-actions { width: 100%; }
+  .ms-actions button { flex: 1 1 auto; }
+  .ms-actions .primary { flex-basis: 100%; }
+}
+@container (max-width: 365px) {
+  .ms-actions { gap: 6px; }
+  .ms-actions button { padding-inline: 6px; font-size: 12px; }
+  .ms-line { gap: 3px; }
+  .ms-head { margin-bottom: 14px; }
+  .ms-stepper { margin-top: 6px; width: 100%; justify-content: space-between; }
+  .ms-stepper input { flex: 1; }
+  .ms-stepper button { width: 44px; }
+  .ms-choices { gap: 3px; }
+  .ms-choices button { font-size: 11px; }
+}

@@ -4,18 +4,18 @@
 
 Control Deck is a desktop-first control surface for managing supported peripherals through a consistent interface. Its early product should establish the shell, navigation, device overview, profiles, and clear capability/status presentation. Borrow only broad workflow ideas common to peripheral managers—discover, inspect, configure, save profiles—not another product’s branding, copy, or visual identity.
 
-The MVP is mock-first. A visible device in the UI is not a claim of hardware compatibility: real device communication is a later, explicit adapter integration. Do not infer protocols, APIs, or vendor support.
+The MVP is mock-first. A visible device in the UI is not a claim of hardware compatibility: device communication uses separate explicit Linux actions. Do not infer protocols, APIs, or vendor support.
 
 ## Phase 1 decision and implementation boundary
 
-Phase 1 is a **local demo, not device management**. Fixture names, transports, statuses, and capability badges are illustrative; they do not establish detection, connection, or support. No physical-device discovery, vendor integration, device read/write, firmware update, or hardware apply is implemented. Mock capability flags describe demo data only, never permission to operate a physical device. Hardware apply and firmware actions must remain absent or disabled; local edits and saves must not be described as device changes. See [compatibility matrix](compatibility-matrix.md), [integration strategy](integrations.md), and [QA checklist](qa-checklist.md) for evidence and acceptance gates.
+Profiles, assignments, lighting and macros are local previews. The [Linux desktop bridge](linux-name-lookup.md) can inspect USB metadata, read a G502 HERO sensor or [verify a C3 Pro 8K ISO build and read its keymap](keychron-linux.md) on separate clicks. These results remain outside the mock adapter and workspace. The [apply flow](linux-apply.md) accepts one typed operation, asks for native confirmation and keeps the previous setting in memory. Firmware updates are excluded. See the [compatibility matrix](compatibility-matrix.md).
 
 The current implementation is narrower than the target design below:
 
 - `src/domain/device.ts` defines fixture transports, online/offline/unavailable status, explicit capability booleans, and required `demo-mock` provenance. A false capability means unsupported **or unverified**, not proof the physical device lacks it.
 - `src/domain/deviceAdapter.ts` and `src/adapters/mockDeviceAdapter.ts` provide only a synchronous, read-only capability lookup by supplied fixture ID. They do not discover, connect, read from, or write to hardware. `src/adapters/mockDevices.ts` contains separate synthetic fixtures; `DeviceHub.tsx` currently maintains its own example catalog rather than consuming this adapter.
-- `App.tsx` selects demo screens in React state; `KeyboardStudio.tsx` keeps key mappings in React state. `WorkflowsStudio.tsx` uses a versioned localStorage workspace helper for profiles and macros; storage can fail or fall back to defaults and is not a hardware sync. This is not a general profile repository or migration system.
-- The Electron shell exists (`electron/main.cjs`) and loads the built UI. `electron/security.cjs` disables Node integration, enables context isolation and sandboxing, denies device/permission requests, and blocks navigation, popups, and downloads. It exposes no hardware bridge. A desktop shell is not a device integration.
+- `App.tsx` selects demo screens in React state; `KeyboardStudio.tsx` and `MouseStudio.tsx` edit drafts and save device settings to the active profile through App. `WorkflowsStudio.tsx` uses a versioned localStorage workspace helper for profiles and macros; storage can fail or fall back to defaults and is not a hardware sync. This is not a general profile repository or migration system.
+- The Electron shell exists (`electron/main.cjs`) and loads the built UI. `electron/security.cjs` disables Node integration, enables context isolation and sandboxing, denies device/permission requests, and blocks navigation, popups, and downloads. The Linux preload exposes search(), readKeyboard(), readDpi() and apply(request). The main process validates the sender and resolves the device internally in lookup.cjs, hid.cjs, keychron.cjs and dpi.cjs.
 
 The interfaces, discovery, write flow, directory layout, and profile model in the following sections are **future proposals**, not descriptions of implemented features or authorization to add hardware access. Phase 1 must not enable mock writes as a route to real writes.
 
@@ -24,7 +24,7 @@ The interfaces, discovery, write flow, directory layout, and profile model in th
 - **UI:** React + TypeScript, built and served in development with Vite. Keep UI components focused on presentation and user intent.
 - **Domain/core:** Typed models and use-case interfaces independent of React and transport details. This keeps mock data and future adapters behind the same contracts.
 - **Persistence:** The current workspace helper is local-only; a general profile/preferences repository and migration policy remain future work. Persistence format and migration behavior should be explicit before shipping.
-- **Future native bridge:** A narrow, versioned boundary between the renderer and desktop host if hardware integration is later approved. The renderer must not assume Node access, USB privileges, vendor SDKs, or direct hardware access. The bridge should expose validated domain operations/events, not arbitrary shell or filesystem execution. The existing Electron shell has no such bridge.
+- **Future native bridge:** A narrow, versioned boundary between the renderer and desktop host if hardware integration is later approved. The renderer must not assume Node access, USB privileges, vendor SDKs, or direct hardware access. The bridge should expose validated domain operations/events, not arbitrary shell or filesystem execution. The existing three-operation Linux bridge has no general device API.
 
 Suggested flow:
 

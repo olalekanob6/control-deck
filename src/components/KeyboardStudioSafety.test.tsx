@@ -55,6 +55,6 @@ describe('KeyboardStudio safety', () => {
     await user.click(screen.getByRole('button', { name: 'Clear mapping' }));
 
     expect(screen.getByRole('status')).toHaveTextContent('Demo mapping cleared.');
-    expect(within(screen.getByLabelText('Clickable ANSI keyboard layout')).getByRole('button', { name: 'Q' })).toHaveAttribute('aria-pressed', 'true');
+    expect(within(screen.getByLabelText('Clickable Spanish ISO keyboard layout')).getByRole('button', { name: 'Q' })).toHaveAttribute('aria-pressed', 'true');
   });
 });

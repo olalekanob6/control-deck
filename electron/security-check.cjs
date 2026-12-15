@@ -2,13 +2,14 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { createWindowOptions, secureSession, secureWebContents } = require('./security.cjs');
 
-test('window is isolated and sandboxed without a preload bridge', () => {
+test('window is isolated and sandboxed with a dedicated Linux preload', () => {
   const prefs = createWindowOptions().webPreferences;
   assert.equal(prefs.contextIsolation, true);
   assert.equal(prefs.nodeIntegration, false);
   assert.equal(prefs.sandbox, true);
   assert.equal(prefs.webviewTag, false);
-  assert.equal(prefs.preload, undefined);
+  if (process.platform === 'linux') assert.match(prefs.preload, /preload\.cjs$/);
+  else assert.equal(prefs.preload, undefined);
 });
 
 test('session denies permission checks, requests, devices, and downloads', () => {

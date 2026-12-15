@@ -31,3 +31,16 @@ describe('workspace domain', () => {
     expect(validateWorkspace({ ...base, macros: [], selectedMacroId: null })).toBe(true);
   });
 });
+
+it('accepts existing profiles and rejects malformed device settings', () => {
+  const data = createDefaultWorkspace();
+  expect(validateWorkspace(data)).toBe(true);
+  for (const fields of [
+    { mouse: { dpi: -1, assignments: [], lighting: 'Ice' } },
+    { keyboard: { mappings: { Base: {}, Fn: {}, Macro: { F1: { kind: 'script', value: '' } } }, lighting: 'Ice' } },
+    { keyboard: null },
+  ]) {
+    expect(validateWorkspace({ ...data, profiles: [{ ...data.profiles[0], ...fields }] })).toBe(false);
+  }
+  expect(validateWorkspace({ ...data, preferences: { reduceMotion: 'no' } })).toBe(false);
+});

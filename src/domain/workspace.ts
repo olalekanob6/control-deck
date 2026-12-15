@@ -1,3 +1,11 @@
+import { validKeyboard, validMouse, type MouseConfig, type KeyboardConfig } from './configuration';
+
+export interface Preferences {
+  reduceMotion: boolean;
+  showGeneric: boolean;
+}
+export const defaultPreferences: Preferences = { reduceMotion: false, showGeneric: true };
+
 // Convenience exports for consumers of the workspace API.
 export { loadWorkspace, saveWorkspace } from '../adapters/workspaceStorage';
 
@@ -7,6 +15,8 @@ export interface Profile {
   description: string;
   color: string;
   updated: string;
+  mouse?: MouseConfig;
+  keyboard?: KeyboardConfig;
 }
 
 export interface Macro {
@@ -18,6 +28,7 @@ export interface Macro {
 
 export interface WorkspaceData {
   profiles: Profile[];
+  preferences?: Preferences;
   macros: Macro[];
   activeProfileId: string;
   selectedMacroId: number | null;
@@ -54,11 +65,15 @@ function isStringArray(value: unknown): value is string[] {
 
 export function validateWorkspace(value: unknown): value is WorkspaceData {
   if (!isRecord(value) || !Array.isArray(value.profiles) || !Array.isArray(value.macros)) return false;
+  const prefs = value.preferences;
+  if (prefs !== undefined && (!isRecord(prefs) || typeof prefs.reduceMotion !== 'boolean' || typeof prefs.showGeneric !== 'boolean')) return false;
   const profileIds = new Set<string>();
   for (const profile of value.profiles) {
     if (!isRecord(profile) || typeof profile.id !== 'string' || !profile.id ||
         typeof profile.name !== 'string' || typeof profile.description !== 'string' ||
         typeof profile.color !== 'string' || typeof profile.updated !== 'string' || profileIds.has(profile.id)) return false;
+    if (profile.keyboard !== undefined && !validKeyboard(profile.keyboard)) return false;
+    if (profile.mouse !== undefined && !validMouse(profile.mouse)) return false;
     profileIds.add(profile.id);
   }
   const macroIds = new Set<number>();

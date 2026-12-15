@@ -16,7 +16,9 @@
     "start:desktop": "npm run build:web && electron .",
     "package:desktop": "npm run build:web && electron-builder --dir",
     "dist:desktop": "npm run build:web && electron-builder",
-    "test:desktop": "node --test electron/security-check.cjs"
+    "test:desktop": "node --test electron/security-check.cjs electron/lookup-check.cjs electron/dpi-check.cjs electron/keychron-check.cjs electron/apply-check.cjs && python3 -B electron/ratbag-check.py",
+    "test:browser": "npm run build:web && node --test qa/browser.mjs",
+    "test:packaged": "node --test qa/packaged.mjs"
   },
   "dependencies": {
     "react": "19.3.1",
@@ -32,6 +34,7 @@
     "electron": "45.3.2",
     "electron-builder": "26.18.0",
     "jsdom": "31.0.1",
+    "playwright-core": "1.65.1",
     "typescript": "7.0.2",
     "vite": "8.3.8",
     "vitest": "5.1.0"
@@ -48,6 +51,15 @@
       "dist/**",
       "electron/main.cjs",
       "electron/security.cjs",
+      "electron/preload.cjs",
+      "electron/lookup.cjs",
+      "electron/dpi.cjs",
+      "electron/hid.cjs",
+      "electron/keychron.cjs",
+      "electron/apply.cjs",
+      "electron/settings.cjs",
+      "electron/iso.json",
+      "electron/ratbag.py",
       "package.json"
     ],
     "asar": true

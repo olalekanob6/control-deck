@@ -1,6 +1,6 @@
 # Keychron first-device integration checklist
 
-**Status: blocked pending device details and evidence. Physical-device support is unverified and not implemented in Control Deck.** The exact Keychron model, hardware revision, firmware, operating system/version and intended transport have not been provided. No physical device, permission, transport, firmware or capability has been verified for Control Deck. The repository's compatibility matrix records no hardware-supported entries. Keychron's documentation describes its own Launcher as a browser application using WebHID; that is a vendor-product statement, not evidence of Control Deck integration or compatibility for this target. Product names and demo fixtures are not evidence of compatibility.
+**Read validated on one unit.** The owner approved the [specific test and access rule](keychron-linux.md). Only the reviewed version, build and wired configuration were tested.
 
 This is an intake and review checklist, not authorization to access a device or a claim that an interface or capability exists. Record unknown values as `unknown`; do not infer them from a brand, related model or example fixture.
 
@@ -8,13 +8,14 @@ This is an intake and review checklist, not authorization to access a device or 
 
 Complete one record per exact combination before planning a hardware integration:
 
-- [ ] **Model:** exact commercial name and identifier: `unknown`.
+- [x] **Requested model** — Keychron C3 Pro 8K, Spanish ISO (user confirmed).
+- [ ] **Exact SKU** — unknown.
 - [ ] **Hardware revision:** exact revision/variant and how it was identified: `unknown`.
-- [ ] **Firmware:** installed version/build and source of that information: `unknown`.
-- [ ] **Operating system:** name, version/build and architecture; intended backend/adapter and version where applicable: `unknown`.
-- [ ] **Transport:** exact connection mode and relevant interface, as confirmed for this device: `unknown`. Do not infer a configuration protocol from the transport.
-- [ ] **Requested capabilities:** list each specific operation and desired scope, distinguishing discovery, identity/metadata, individual reads, individual configuration writes, and firmware operations: `unknown`.
-- [ ] **Evidence:** applicable versioned vendor documentation or controlled observation for the exact combination, including source, date, procedure, results, limitations and failure behavior: `unknown`.
+- [x] **Firmware** — v1.1.1 2025-12-11-11:28:56 reported by the keyboard and checked against the official image.
+- [x] **Operating system** — Omarchy 4.6.1 x86_64, kernel 7.3.6-17-omarchy, Electron 45.3.2.
+- [x] **Transport** — Wired USB 3434:0531, bcdDevice 0111. Configuration interface 1, VIA protocol 12.
+- [x] **Requested capabilities** — Metadata, permission check and conditional keymap read. A narrowly scoped permission change was separately authorized. No keyboard settings changed.
+- [x] **Evidence** — [Linux test record, protocol sources and permission scope](keychron-linux.md).
 
 ## Permission and authorization gate
 

@@ -1,6 +1,8 @@
 # Hardware validation plan — future exact Keychron target
 
-**Status: planning only; no hardware access performed.** This plan does not establish support for any Keychron model, firmware, transport, operating system, or Control Deck capability. The exact target has not been provided. Record unknowns as `unknown`; never infer device behavior from a product family, demo fixture, related model, standard, or successful enumeration. This document does not authorize physical access or writes.
+The [Linux apply implementation](linux-apply.md) was approved for simulation only. The gates below still apply to physical validation.
+
+**Scope update.** A separate [owner-reviewed test](keychron-linux.md) verified the reported firmware and read all four keymap layers on the C3 Pro 8K ISO. The exact PCB and retail SKU remain unknown. This plan grants no additional physical access or writes.
 
 Scope is a future, exact Keychron model and one explicitly selected host/transport combination. Do not test or claim any other target or environment under this plan.
 
@@ -105,4 +107,4 @@ Store evidence in the approved project location with access limited to people wh
 
 A result is valid only for the exact model/revision, firmware, transport, OS/build, backend version, app build, and operation recorded. Mark each operation independently as **pass**, **fail**, or **not tested**. Do not generalize across a product family or from one operation to another. Discovery is not a read; a read is not a write; a successful write is not proof of persistence or safe recovery. Keep untested combinations **unknown / unverified** and do not enable writes for them.
 
-This plan has no completed physical-device tests. It does not modify the compatibility matrix, authorize hardware access, or constitute a Control Deck support claim. Firmware operations require a separate plan and approval.
+See the [Linux record](linux-name-lookup.md) for completed observations. Firmware updates require a separate plan and approval.

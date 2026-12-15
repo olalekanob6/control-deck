@@ -3,6 +3,7 @@ function createWindowOptions() {
     width: 1280,
     height: 800,
     webPreferences: {
+      ...(process.platform === 'linux' && { preload: require('node:path').join(__dirname, 'preload.cjs') }),
       contextIsolation: true,
       nodeIntegration: false,
       sandbox: true,

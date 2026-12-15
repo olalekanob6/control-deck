@@ -49,6 +49,20 @@ describe('KeyboardStudio demo safety', () => {
 
     expect(screen.getByRole('status')).toHaveTextContent('Demo mapping cleared.');
     expect(screen.getByRole('button', { name: 'Q' })).toBeInTheDocument();
-    expect(within(screen.getByLabelText('Clickable ANSI keyboard layout')).getByRole('button', { name: 'Q' })).toHaveAttribute('aria-pressed', 'true');
+    expect(within(screen.getByLabelText('Clickable Spanish ISO keyboard layout')).getByRole('button', { name: 'Q' })).toHaveAttribute('aria-pressed', 'true');
   });
+});
+it('renders an 88-key Spanish ISO preview with independent Ñ and N mappings', async () => {
+  const user = userEvent.setup();
+  render(<KeyboardStudio />);
+  const layout = within(screen.getByRole('group', { name: /Spanish ISO/ }));
+  expect(layout.getAllByRole('button')).toHaveLength(88);
+  for (const name of ['Intro', 'Ç', '<', 'º', 'Alt Gr']) {
+    expect(layout.getByRole('button', { name })).toBeVisible();
+  }
+  await user.click(layout.getByRole('button', { name: 'Ñ' }));
+  await user.type(screen.getByLabelText('Key or shortcut'), 'Ctrl + P');
+  expect(layout.getByRole('button', { name: 'Ñ, mapped to Ctrl + P' })).toBeVisible();
+  await user.click(layout.getByRole('button', { name: 'N' }));
+  expect(screen.getByLabelText('Key or shortcut')).toHaveValue('');
 });

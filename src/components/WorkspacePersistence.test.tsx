@@ -100,3 +100,75 @@ describe('workspace persistence across reload', () => {
     expect(screen.getByLabelText(/Steps/)).toHaveValue('Unsaved edit');
   });
 });
+
+describe('workspace write failures', () => {
+  function blockWrites() {
+    return vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new DOMException('Storage full', 'QuotaExceededError');
+    });
+  }
+
+  it('creates a separate macro on retry even if storage was full when the editor opened', async () => {
+    const user = userEvent.setup();
+    const original = createDefaultWorkspace();
+    saveWorkspace(original);
+    render(<WorkflowsStudio />);
+    const writes = blockWrites();
+    await user.click(screen.getByRole('button', { name: /New macro/ }));
+    await user.type(screen.getByLabelText('Macro name'), 'Another routine');
+    await user.type(screen.getByLabelText(/Steps/), 'Read');
+    await user.click(screen.getByRole('button', { name: /Save macro/ }));
+    expect(loadWorkspace()).toEqual(original);
+    writes.mockRestore();
+    await user.click(screen.getByRole('button', { name: /Save macro/ }));
+    expect(loadWorkspace().macros).toEqual([...original.macros, {
+      id: 3, name: 'Another routine', category: 'CUSTOM', steps: ['Read'],
+    }]);
+  });
+
+  it.each([
+    ['select profile', /Studio Session/, 0],
+    ['duplicate profile', /Duplicate/, 0],
+    ['delete profile', /Delete/, 0],
+    ['select macro', /Wrap up the day/, 0],
+    ['duplicate macro', /Duplicate/, 3],
+    ['delete macro', /Delete/, 3],
+  ] as const)('reports failure and keeps the previous selection on %s', async (_, name, index) => {
+    const user = userEvent.setup();
+    render(<WorkflowsStudio />);
+    blockWrites();
+    vi.spyOn(window, 'confirm').mockReturnValue(true);
+    await user.click(screen.getAllByRole('button', { name })[index]);
+    expect(screen.queryByRole('status')).toHaveTextContent(/could not be saved/i);
+    expect(screen.getByRole('button', { name: /Deep Focus/ })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('heading', { name: 'Start a focus block' })).toBeVisible();
+  });
+
+  it('keeps the draft when the requested macro switch fails', async () => {
+    const user = userEvent.setup();
+    render(<WorkflowsStudio />);
+    await user.click(screen.getByRole('button', { name: /✎ Edit/ }));
+    await user.type(screen.getByLabelText(/Steps/), ' updated');
+    blockWrites();
+    await user.click(screen.getByRole('button', { name: /Wrap up the day/ }));
+    await user.click(screen.getByRole('button', { name: /Discard changes/ }));
+    expect(screen.queryByLabelText<HTMLTextAreaElement>(/Steps/)?.value).toContain('updated');
+  });
+});
+
+it('protects new drafts when cancelling, starting over or switching macros', async () => {
+  const user = userEvent.setup();
+  render(<WorkflowsStudio />);
+  await user.click(screen.getByRole('button', { name: /New macro/ }));
+  expect(loadWorkspace().selectedMacroId).toBe(1);
+  await user.type(screen.getByLabelText('Macro name'), 'Draft');
+  for (const name of [/Cancel/i, /New macro/, /Wrap up the day/]) {
+    await user.click(screen.getByRole('button', { name }));
+    await user.click(screen.getByRole('button', { name: 'Keep editing' }));
+    expect(screen.getByLabelText('Macro name')).toHaveValue('Draft');
+  }
+  await user.click(screen.getByRole('button', { name: /Cancel/i }));
+  await user.click(screen.getByRole('button', { name: 'Discard changes' }));
+  expect(screen.queryByLabelText('Macro name')).toBeNull();
+  expect(screen.getByRole('heading', { name: 'Start a focus block' })).toBeVisible();
+});

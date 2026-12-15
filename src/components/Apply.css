@@ -1,0 +1,16 @@
+.cd-apply {
+  display:flex; flex-wrap:wrap; align-items:center; gap:12px 20px;
+  margin-top:18px; padding:16px 0; border-top:1px solid #334544; color:#e4eeeb;
+}
+.cd-apply-copy { flex:1 1 270px; font-size:14px; }
+.cd-apply .cd-apply-copy p { margin:5px 0 0; color:#aabbb9; font-size:13px; line-height:1.55; }
+.cd-apply-controls { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.cd-apply-controls label { display:flex; align-items:center; gap:6px; font-size:13px; }
+.cd-apply .cd-apply-controls :is(button,select) {
+  min-height:36px; border:1px solid #42645f; border-radius:8px; padding:7px 11px;
+  background:#1b302e; color:#a2e8da; font:inherit; font-size:13px; cursor:pointer;
+}
+.cd-apply .cd-apply-controls button:enabled:hover { background:#294641; color:#effdfa; }
+.cd-apply .cd-apply-controls button:disabled { opacity:.48; cursor:default; }
+.cd-apply-status { flex:1 0 100%; color:#b9d8d1; font-size:13px; line-height:1.5; }
+.cd-apply-status:empty { display:none; }

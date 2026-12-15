@@ -17,3 +17,45 @@ button { color: inherit; }
 .cd-selected-profile-note strong { color: var(--text-primary); }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.cd-shell[data-reduce-motion=true] *, .cd-shell[data-reduce-motion=true] *::before, .cd-shell[data-reduce-motion=true] *::after { animation: none !important; transition: none !important; }
+.cd-shell button:active { scale: .99; }
+.cd-selected-profile-note { overflow-wrap: anywhere; border-radius: 6px; font-size: 14px; }
+.cd-back-button { color: var(--accent-strong); border-radius: 6px; }
+.utility article { margin-top: 24px; padding: clamp(16px, 2vw, 30px); background: var(--surface-0); border: 1px solid var(--border-default); border-radius: 14px; }
+.utility h2 { font-size: 20px; margin: 0 0 18px; letter-spacing: -.025em; }
+.utility p { line-height: 1.65; color: var(--text-secondary); max-width: 65ch; }
+.utility label { display: flex; align-items: center; gap: 12px; min-height: 46px; cursor: pointer; }
+.utility input { accent-color: var(--accent); width: 18px; height: 18px; }
+.preset-list { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,240px),1fr)); gap: 18px; }
+.preset-list i { display: inline-block; margin-right: 10px; width: 11px; height: 11px; border-radius: 50%; }
+.preset-list dl { margin: 0 0 24px; }
+.preset-list dt { font-size: 12px; color: var(--text-muted); margin: 18px 0 6px; }
+.preset-list dd { margin: 0; font-size: 16px; }
+.usb-search button, .cd-shell button.primary, .ks-editor-actions button.ks-save-button, .ws-primary-button {
+  background: #79decb; border: 1px solid #79decb; color: #0b211d;
+  font-size: 13px; font-weight: 650; min-height: 40px; padding: 8px 14px; border-radius: 7px; cursor: pointer;
+}
+.usb-search button:hover, .cd-shell button.primary:hover, .ks-editor-actions button.ks-save-button:hover { background: #a1eddf; }
+.ks-keys .ks-key { border-bottom-color: var(--light); }
+.ks-legend .lighting-picker { display: flex; align-items: center; gap: 8px; color: var(--text-secondary); font-size: 12px; }
+.ks-legend select { background: var(--surface-1); color: var(--text-primary); padding: 8px; border-radius: 6px; border: 1px solid var(--border-default); }
+.ks-demo-badge span { animation: none; }
+.ks-field-label, .ks-notice, .ks-footer, .ks-legend, .ks-editor-actions button, .ks-input, .ks-select { font-size: 13px; }
+.ks-panel-heading h2 { font-size: 17px; }
+.ks-editor-actions { flex-wrap: wrap; }
+.ks-selected-card { overflow-wrap: anywhere; }
+.ks-editor-actions button { min-height: 40px; }
+.ws-profile-description, .ws-editor label, .ws-profile-editor label, .ws-profile-actions button, .ws-edit-button, .ws-text-button { font-size: 13px; }
+.ws-profile-actions button { flex: auto; }
+.ws-primary-button, .ws-text-button, .ws-edit-button { min-height: 36px; }
+.ws-count, .ws-profile-description, .ws-card-footer, .ws-capability-separation, .ws-macro-item small, .ws-label-hint, .ws-editor-footer, .ws-step-number, .ws-footer, .ws-macro-hint { color: var(--text-muted); }
+.ws-profile-editor, .ws-macro-detail { overflow-wrap: anywhere; }
+.ws-demo-note { white-space: normal; }
+.ws-profile-editor input, .ws-profile-editor select { width: 100%; }
+@media (max-width: 560px) {
+  .ks-editor-actions button { width: 100%; }
+  .ws-section-heading > div { gap: 6px; }
+  .ws-profile-actions button { font-size: 12px; }
+}

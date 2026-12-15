@@ -1,4 +1,5 @@
 .keyboard-studio {
+  container-type: inline-size;
   --ks-bg: #101415;
   --ks-panel: #151b1c;
   --ks-border: #2a3435;
@@ -31,8 +32,14 @@
 .ks-panel-heading h2 { font-size: 14px; margin: 5px 0 0; font-weight: 600; }
 .ks-readonly { border: 1px solid #4d766d; padding: 5px 7px; border-radius: 4px; color: #b5e3d8; background: #1a2927; font-size: 9px; letter-spacing: .1em; }
 .ks-keyboard { display: flex; flex-direction: column; gap: 7px; width: 100%; overflow-x: auto; padding: 2px 1px 7px; }
-.ks-key-row { display: flex; gap: 5px; min-width: 570px; }
-.ks-key { position: relative; flex: var(--key-width, 1) 1 0; min-width: 0; height: clamp(38px, 4vw, 47px); border: 1px solid #313c3d; border-radius: 6px; color: #bac5c3; background: linear-gradient(180deg, #252e2f, #1b2223); font: inherit; font-size: 11px; font-weight: 500; line-height: 1; cursor: pointer; box-shadow: 0 2px 0 #111617; transition: border-color .15s, background .15s, transform .15s; }
+.ks-keys {
+  display: grid;
+  grid-template-columns: repeat(74, minmax(0, 1fr));
+  grid-template-rows: repeat(6, clamp(38px, 4vw, 47px));
+  min-width: 760px;
+  gap: 6px 4px;
+}
+.ks-key { position: relative; padding: 0; min-width: 0; border: 1px solid #313c3d; border-radius: 6px; color: #bac5c3; background: linear-gradient(180deg, #252e2f, #1b2223); font: inherit; font-size: 11px; font-weight: 500; line-height: 1; cursor: pointer; box-shadow: 0 2px 0 #111617; transition: border-color .15s, background .15s, transform .15s; }
 .ks-key:hover { border-color: #66817d; background: #273332; }
 .ks-key:active { transform: translateY(1px); box-shadow: 0 1px 0 #111617; }
 .ks-key.is-selected { color: #e4fff8; border-color: var(--ks-teal); background: #21423c; box-shadow: 0 0 0 1px #4ba997 inset, 0 2px 0 #111617; }
@@ -69,5 +76,20 @@
 @media (prefers-reduced-motion: reduce) {
   .ks-key, .ks-demo-badge span { transition: none; animation: none; }
 }
-@media (max-width: 760px) { .ks-workspace { grid-template-columns: 1fr; }.ks-editor { min-width: 0; }.ks-board-panel { padding: 15px; } }
-@media (max-width: 480px) { .keyboard-studio { padding: 18px 14px; }.ks-header { align-items: flex-start; flex-direction: column; gap: 12px; }.ks-demo-badge { font-size: 9px; }.ks-footer { align-items: flex-start; flex-direction: column; gap: 6px; } }
+@container (max-width: 1104px) { .ks-workspace { grid-template-columns: 1fr; }.ks-editor { min-width: 0; }.ks-board-panel { padding: 15px; } }
+@media (max-width: 480px) { .keyboard-studio { padding: 18px 14px; }.ks-header { align-items: flex-start; flex-direction: column; gap: 12px; }.ks-demo-badge { white-space: normal; font-size: 9px; }.ks-footer { align-items: flex-start; flex-direction: column; gap: 6px; } }
+.keyboard-studio button.ks-key:focus-visible { outline-offset: -3px; }
+
+@container (min-width: 720px) and (max-width: 1104px) {
+  .ks-editor {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 18px;
+    align-items: center;
+  }
+  .ks-editor .ks-panel-heading { grid-column: 1 / -1; margin: 0; }
+  .ks-field-label { grid-row: 2; }
+  .ks-selected-card { grid-column: 1; grid-row: 4; }
+  .ks-editor-actions { grid-column: 2; grid-row: 4; }
+  .ks-notice { grid-column: 3; grid-row: 4; }
+}

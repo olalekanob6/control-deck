@@ -11,3 +11,6 @@ coverage/
 *.pem
 *.key
 *.tsbuildinfo
+
+# Local development guidance
+/AGENTS.md

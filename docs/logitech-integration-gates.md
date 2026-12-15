@@ -1,6 +1,6 @@
 # Community HID++ reuse: go/no-go gate
 
-**Decision: NO-GO for reuse, hardware access, device writes, or support claims at this time.** This checklist governs a future proposal to reuse components from a community HID++ implementation such as OpenGHub. It is not a hardware test, vendor endorsement, or statement that Control Deck supports any Logitech device. No hardware was accessed or operated for this review.
+**Decision: NO-GO for reuse, hardware access, device writes, or support claims at this time.** This checklist governs a future proposal to reuse components from a community HID++ implementation such as OpenGHub. It is not a hardware test, vendor endorsement, or statement that Control Deck supports any Logitech device. The [separate G502 HERO read](linux-name-lookup.md) used an original implementation. It does not authorize community code reuse or additional hardware tests.
 
 A proposal may advance only when every gate below is documented and independently reviewed. A pass permits further scoped implementation review; it does not itself establish support.
 
