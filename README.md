@@ -1,6 +1,10 @@
 # Control Deck
 
-Control Deck is a mock-first peripheral configuration studio with an original dark UI. It provides workflows for a device hub, workspace profiles, key mapping, and macros.
+Control Deck is a Linux peripheral configuration studio for **Keychron C3 Pro 8K** and **Logitech G502 HERO**: local device profiles, key mapping, DPI, RGB previews and macros.
+
+![Control Deck device hub – local example profiles](docs/capturas/01-dispositivos.png)
+
+> **Current status:** the interface and local profiles work. Hardware write paths and macros have been tested with simulations only. Review [the current scope and limitations](#current-scope-and-limitations) before using physical hardware.
 
 **Explore the [visual guide](docs/capturas/README.md)** for annotated Spanish screenshots of the device hub, Keychron keyboard, Logitech mouse, profiles, and macros. The gallery below previews every screen.
 
@@ -11,9 +15,11 @@ The requested demo profiles are **Keychron C3 Pro 8K** (Spanish ISO TKL) and **L
 - Node.js 22 or newer and npm.
 - For desktop packaging, install the prerequisites required by Electron for your operating system (including native build tools if prompted by dependencies).
 
-## Web development
+## Quick start (web preview)
 
 ```sh
+git clone https://github.com/olalekanob6/control-deck.git
+cd control-deck
 npm ci
 npm run dev
 ```
